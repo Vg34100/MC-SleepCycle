@@ -6,6 +6,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.stats.Stats;
+import net.vg.sleepcycle.sounds.SleepSounds;
 //? if >=26.1 {
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -101,12 +103,29 @@ public class SleepingBagBlock extends BedBlock implements EntityBlock {
                 player.startSleeping(blockPos);
                 player.setSleepingPos(player.blockPosition());
                 level.setBlock(blockPos, blockState.setValue(OCCUPIED, Boolean.TRUE), 3);
-                if (player instanceof ServerPlayer) {
+                if (player instanceof ServerPlayer serverPlayer) {
+                    sleepBookkeeping(serverPlayer, (ServerLevel) level);
+                    SleepSounds.bagRustle(level, blockPos, 1.0F);
+                    TimeProgressionHandler.markBagSleeper(serverPlayer, blockPos);
                     TimeProgressionHandler.addWorld((ServerLevel) level);
                 }
                 return InteractionResult.SUCCESS;
             }
         }
+    }
+
+    /**
+     * What vanilla's ServerPlayer.startSleepInBed does after a successful sleep, minus the
+     * respawn point (bags never set spawn). startSleeping already resets time since rest.
+     */
+    private static void sleepBookkeeping(ServerPlayer player, ServerLevel level) {
+        player.awardStat(Stats.SLEEP_IN_BED);
+        //? if >=26.2 {
+        /*net.minecraft.advancements.triggers.CriteriaTriggers.SLEPT_IN_BED.trigger(player);
+        *///? } else {
+        net.minecraft.advancements.CriteriaTriggers.SLEPT_IN_BED.trigger(player);
+        //? }
+        level.updateSleepingPlayerList();
     }
 
     @Override

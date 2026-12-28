@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "Рассвет",
   "sleepcycle.sleep_button.noon": "Полдень",
   "sleepcycle.sleep_button.dusk": "Закат",
-  "sleepcycle.sleep_button.night": "Ночь"
+  "sleepcycle.sleep_button.night": "Ночь",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "Спальный мешок",
+  "jade.sleepcycle.sleeping_bag.sleeper": "Спит: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "Занят",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "Не задаёт точку возрождения"
 }

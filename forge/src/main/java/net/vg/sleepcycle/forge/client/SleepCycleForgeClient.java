@@ -13,6 +13,7 @@ import net.vg.sleepcycle.client.gui.screen.option.MainOptionScreen;
 public final class SleepCycleForgeClient {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
+        net.vg.sleepcycle.client.SleepFeel.init();
         ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new MainOptionScreen(parent)));
     }

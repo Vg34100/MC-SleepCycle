@@ -109,5 +109,10 @@
   "sleepcycle.sleep_button.dawn": "Dawn",
   "sleepcycle.sleep_button.noon": "Noon",
   "sleepcycle.sleep_button.dusk": "Dusk",
-  "sleepcycle.sleep_button.night": "Night"
+  "sleepcycle.sleep_button.night": "Night",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "Sleeping Bag",
+  "jade.sleepcycle.sleeping_bag.sleeper": "Sleeping: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "In use",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "Doesn't set spawn point"
 }

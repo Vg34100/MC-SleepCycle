@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "黎明",
   "sleepcycle.sleep_button.noon": "正午",
   "sleepcycle.sleep_button.dusk": "黄昏",
-  "sleepcycle.sleep_button.night": "夜晚"
+  "sleepcycle.sleep_button.night": "夜晚",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "睡袋",
+  "jade.sleepcycle.sleeping_bag.sleeper": "正在睡觉：%s",
+  "jade.sleepcycle.sleeping_bag.occupied": "使用中",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "不会设置重生点"
 }

@@ -34,6 +34,7 @@ public class ModItems {
             SLEEPING_BAGS.put(color, BLOCKS.register(name,
                     () -> new SleepingBagBlock(color, net.vg.sleepcycle.util.ModProperties.block(name)
                             .strength(0.2F)
+                            .sound(net.minecraft.world.level.block.SoundType.WOOL)
                             .noOcclusion()
                             .dynamicShape())));
             SLEEPING_BAG_ITEMS.put(color, ITEMS.register(name,

@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "새벽",
   "sleepcycle.sleep_button.noon": "정오",
   "sleepcycle.sleep_button.dusk": "해질녘",
-  "sleepcycle.sleep_button.night": "밤"
+  "sleepcycle.sleep_button.night": "밤",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "침낭",
+  "jade.sleepcycle.sleeping_bag.sleeper": "자는 중: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "사용 중",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "리스폰 지점을 설정하지 않음"
 }
