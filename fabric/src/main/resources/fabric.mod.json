@@ -28,6 +28,9 @@
     ],
     "fabric-datagen": [
       "net.vg.sleepcycle.data.ModDataGenerator"
+    ],
+    "jade": [
+      "net.vg.sleepcycle.compat.jade.SleepCycleJadePlugin"
     ]
   },
   "accessWidener": "sleepcycle.accesswidener",
@@ -42,7 +45,8 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "jade": "*"
   },
   "custom": {
     "modmenu" : {

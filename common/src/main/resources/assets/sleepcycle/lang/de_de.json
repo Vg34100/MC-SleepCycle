@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "Morgengrauen",
   "sleepcycle.sleep_button.noon": "Mittag",
   "sleepcycle.sleep_button.dusk": "Abenddämmerung",
-  "sleepcycle.sleep_button.night": "Nacht"
+  "sleepcycle.sleep_button.night": "Nacht",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "Schlafsack",
+  "jade.sleepcycle.sleeping_bag.sleeper": "Schläft: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "Belegt",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "Setzt keinen Einstiegspunkt"
 }

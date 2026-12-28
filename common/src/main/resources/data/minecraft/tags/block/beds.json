@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "sleepcycle:sleeping_bag_white",
+    "sleepcycle:sleeping_bag_orange",
+    "sleepcycle:sleeping_bag_magenta",
+    "sleepcycle:sleeping_bag_light_blue",
+    "sleepcycle:sleeping_bag_yellow",
+    "sleepcycle:sleeping_bag_lime",
+    "sleepcycle:sleeping_bag_pink",
+    "sleepcycle:sleeping_bag_gray",
+    "sleepcycle:sleeping_bag_light_gray",
+    "sleepcycle:sleeping_bag_cyan",
+    "sleepcycle:sleeping_bag_purple",
+    "sleepcycle:sleeping_bag_blue",
+    "sleepcycle:sleeping_bag_brown",
+    "sleepcycle:sleeping_bag_green",
+    "sleepcycle:sleeping_bag_red",
+    "sleepcycle:sleeping_bag_black"
+  ]
+}

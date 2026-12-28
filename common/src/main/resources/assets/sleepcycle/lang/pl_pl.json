@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "Świt",
   "sleepcycle.sleep_button.noon": "Południe",
   "sleepcycle.sleep_button.dusk": "Zmierzch",
-  "sleepcycle.sleep_button.night": "Noc"
+  "sleepcycle.sleep_button.night": "Noc",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "Śpiwór",
+  "jade.sleepcycle.sleeping_bag.sleeper": "Śpi: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "Zajęty",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "Nie ustawia punktu odrodzenia"
 }

@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "夜明け",
   "sleepcycle.sleep_button.noon": "正午",
   "sleepcycle.sleep_button.dusk": "夕暮れ",
-  "sleepcycle.sleep_button.night": "夜"
+  "sleepcycle.sleep_button.night": "夜",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "寝袋",
+  "jade.sleepcycle.sleeping_bag.sleeper": "睡眠中: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "使用中",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "リスポーン地点を設定しない"
 }

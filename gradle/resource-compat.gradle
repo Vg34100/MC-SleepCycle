@@ -73,6 +73,10 @@ tasks.named('processResources') {
             def dir = new File(root, 'data/sleepcycle/' + before)
             if (!dir.renameTo(new File(root, 'data/sleepcycle/' + after))) throw new GradleException("Could not migrate ${dir}")
         }
+        [block: 'blocks', item: 'items'].each { before, after ->
+            def dir = new File(root, 'data/minecraft/tags/' + before)
+            if (!dir.renameTo(new File(root, 'data/minecraft/tags/' + after))) throw new GradleException("Could not migrate ${dir}")
+        }
         new File(root, 'pack.mcmeta').setText(JsonOutput.toJson([pack: [pack_format: 15, description: 'Sleep Cycle resources']]) + '\n', 'UTF-8')
     }
 }
@@ -91,6 +95,28 @@ tasks.named('processResources') {
                 }
             }
             if (changed) file.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
+        }
+    }
+}
+
+// Data-driven villager trades exist from 26.1; older targets register the shepherd trade in code.
+// 26.3 renamed the predicate fields ("condition" -> "type", "predicates" -> "minecraft:predicates").
+tasks.named('processResources') {
+    if (stonecutter.eval(stonecutter.current.version, '<26.1')) {
+        exclude 'data/sleepcycle/villager_trade/**', 'data/minecraft/tags/villager_trade/**'
+    }
+    doLast {
+        if (!stonecutter.eval(stonecutter.current.version, '>=26.3')) return
+        fileTree(new File(destinationDir, 'data/sleepcycle/villager_trade')).matching { include '**/*.json' }.each { file ->
+            def json = new JsonSlurper().parse(file)
+            def predicate = json.merchant_predicate
+            if (predicate?.condition) {
+                predicate.type = predicate.remove('condition')
+                if (predicate.predicate?.predicates != null) {
+                    predicate.predicate['minecraft:predicates'] = predicate.predicate.remove('predicates')
+                }
+                file.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
+            }
         }
     }
 }

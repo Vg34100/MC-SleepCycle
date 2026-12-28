@@ -25,6 +25,8 @@ import net.vg.sleepcycle.advancement.ModCriteria;
 import net.vg.sleepcycle.config.ModConfigs;
 import net.vg.sleepcycle.effect.ModEffects;
 import net.vg.sleepcycle.sounds.ModSounds;
+import net.vg.sleepcycle.sounds.SleepSounds;
+import net.minecraft.core.BlockPos;
 import net.vg.sleepcycle.stats.ModStats;
 
 import java.util.*;
@@ -34,6 +36,7 @@ public class TimeProgressionHandler {
     private static final Map<ServerPlayer, Integer> playerSleepTicks = new HashMap<>();
     private static final Set<ServerPlayer> sleepingPlayers = new HashSet<>();
     private static final Map<UUID, Long> playerWakeTargets = new HashMap<>();
+    private static final Map<UUID, BlockPos> bagSleepers = new HashMap<>();
     private static Integer originalTickSpeed = null;
     private static final int SLEEP_ADVANCEMENT_DURATION = 6000; // 5 minutes in ticks (20 ticks * 60 seconds * 5 minutes) = 6000
 
@@ -62,6 +65,11 @@ public class TimeProgressionHandler {
         long ticksUntilTarget = (targetDayTime - currentDayTime + 24000) % 24000;
         if (ticksUntilTarget == 0) ticksUntilTarget = 24000;
         playerWakeTargets.put(player.getUUID(), totalTicks + ticksUntilTarget);
+    }
+
+    /** Remembers which sleeping bag a player lay down in, for the rustle when they get up. */
+    public static void markBagSleeper(ServerPlayer player, BlockPos pos) {
+        bagSleepers.put(player.getUUID(), pos.immutable());
     }
 
     public static void removeWorld(ServerLevel world) {
@@ -105,9 +113,11 @@ public class TimeProgressionHandler {
                         if (!player.hasEffect(ModEffects.getWellRestedHolder()) && playerTicksAsleep >= ModConfigs.WELL_RESTED_WAIT && playerTicksAsleep < ModConfigs.TIRED_WAIT) {
                             player.addEffect(new MobEffectInstance(ModEffects.getWellRestedHolder(), ModConfigs.WELL_RESTED_LENGTH, 0), player);
                             playSound(player, ModSounds.WELL_RESTED_SOUND.get());
+                            SleepSounds.restedChime(player);
                         } else if (!player.hasEffect(ModEffects.getTiredHolder()) && playerTicksAsleep >= ModConfigs.TIRED_WAIT) {
                             player.addEffect(new MobEffectInstance(ModEffects.getTiredHolder(), ModConfigs.TIRED_LENGTH, 0), player);
                             playSound(player, ModSounds.TIRED_SOUND.get());
+                            SleepSounds.tiredSigh(player);
                         }
 
 
@@ -142,6 +152,8 @@ public class TimeProgressionHandler {
                     playerSleepTicks.remove(player);
                     sleepingPlayers.remove(player);
                     playerWakeTargets.remove(player.getUUID());
+                    BlockPos bag = bagSleepers.remove(player.getUUID());
+                    if (bag != null) SleepSounds.bagRustle(world, bag, 1.2F);
                 }
             }
 

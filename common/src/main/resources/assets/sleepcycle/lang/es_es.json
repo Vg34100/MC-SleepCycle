@@ -84,5 +84,10 @@
   "sleepcycle.sleep_button.dawn": "Amanecer",
   "sleepcycle.sleep_button.noon": "Mediodía",
   "sleepcycle.sleep_button.dusk": "Atardecer",
-  "sleepcycle.sleep_button.night": "Noche"
+  "sleepcycle.sleep_button.night": "Noche",
+
+  "config.jade.plugin_sleepcycle.sleeping_bag": "Saco de dormir",
+  "jade.sleepcycle.sleeping_bag.sleeper": "Durmiendo: %s",
+  "jade.sleepcycle.sleeping_bag.occupied": "En uso",
+  "jade.sleepcycle.sleeping_bag.no_spawn": "No establece el punto de reaparición"
 }

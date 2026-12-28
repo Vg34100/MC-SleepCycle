@@ -1,0 +1,35 @@
+# Short cross-version check: bag sleep counts for Sweet Dreams + the sleep stat, master shepherd sells a bag.
+world flat
+wait 60
+run gamemode survival
+run difficulty peaceful
+run clear @s
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+run setblock 0 -60 2 sleepcycle:sleeping_bag_red[facing=south,part=foot]
+run setblock 0 -60 3 sleepcycle:sleeping_bag_red[facing=south,part=head]
+wait 20
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 30
+expectsleeping yes
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#advancement minecraft:adventure/sleep_in_bed yes
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#slept 1
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#rest 200
+click left @button Leave Bed
+wait 20
+run time set 6000
+run tp @s 0.5 -60 0.5 180 0
+run summon minecraft:villager 0.5 -60 -1.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:taiga"},NoAI:1b}
+wait 20
+aim 0.5 -59 -1.5
+wait 5
+click right
+wait 20
+noscreen click right
+wait 20
+chat clear
+screenshot shepherd_trades
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#sellsBag
+quit

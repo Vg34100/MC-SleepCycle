@@ -25,6 +25,7 @@ public final class SleepCycle {
         ModCriteria.register();
 
         ModItems.register();
+        net.vg.sleepcycle.item.BagLootAndTrades.register();
         ModBlockEntities.register();
 
 
