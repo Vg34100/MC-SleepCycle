@@ -1,0 +1,65 @@
+# Translation check: switch to Spanish, then Japanese, and screenshot Sleep Cycle items, effect and bed buttons.
+world flat
+wait 60
+run gamemode survival
+run difficulty peaceful
+run clear @s
+run tp @s 0.5 -60 0.5 0 0
+run setblock 0 -60 2 minecraft:red_bed[facing=south,part=foot]
+run setblock 0 -60 3 minecraft:red_bed[facing=south,part=head]
+run give @s sleepcycle:sleeping_bag_light_blue
+run give @s sleepcycle:sleeping_bag_red
+wait 20
+client net.vg.sleepcycle.playtest.LangHooks#set es_es
+waitfor 1200 net.vg.sleepcycle.playtest.LangHooks#ready es_es
+wait 20
+run effect give @s sleepcycle:well_rested 300
+run effect give @s sleepcycle:tired 300
+wait 5
+screen inventory
+wait 10
+move @item sleepcycle:sleeping_bag_light_blue
+wait 5
+screenshot es_es_sleeping_bag
+screen close
+wait 5
+run effect clear @s
+run time set 18000
+wait 5
+aim 0.5 -59.45 2.5
+wait 3
+click right
+wait 15
+expectsleeping yes
+buttons
+screenshot es_es_in_bed
+press escape
+wait 15
+expectsleeping no
+client net.vg.sleepcycle.playtest.LangHooks#set ja_jp
+waitfor 1200 net.vg.sleepcycle.playtest.LangHooks#ready ja_jp
+wait 20
+run effect give @s sleepcycle:well_rested 300
+run effect give @s sleepcycle:tired 300
+wait 5
+screen inventory
+wait 10
+move @item sleepcycle:sleeping_bag_light_blue
+wait 5
+screenshot ja_jp_sleeping_bag
+screen close
+wait 5
+run effect clear @s
+run time set 18000
+wait 5
+aim 0.5 -59.45 2.5
+wait 3
+click right
+wait 15
+expectsleeping yes
+buttons
+screenshot ja_jp_in_bed
+press escape
+wait 15
+expectsleeping no
+quit
