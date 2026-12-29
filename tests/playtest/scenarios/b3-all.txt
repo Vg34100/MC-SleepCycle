@@ -1,0 +1,255 @@
+# Round-3 cross-version check. Sleeping bags: vanilla sleep bookkeeping (Sweet Dreams, sleep stat, phantom timer), a pet cat on the bag (#beds tag),
+# sleep sounds (rustle, night ambience, rested chime, bird chorus, tired sigh/yawn), Jade tooltip, shepherd trade, chest loot.
+world flat
+wait 60
+run gamemode survival
+run difficulty peaceful
+run clear @s
+run weather clear
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+run setblock 0 -60 2 sleepcycle:sleeping_bag_red[facing=south,part=foot]
+run setblock 0 -60 3 sleepcycle:sleeping_bag_red[facing=south,part=head]
+server net.vg.sleepcycle.playtest.SleepFeelHooks#restHigh
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#advancement minecraft:adventure/sleep_in_bed no
+wait 20
+hud on
+chat clear
+# Jade look-at tooltip on the bag
+aim 0.5 -59.9 2.5
+wait 40
+screenshot jade_bag
+# Lie down in the bag (real right click), stay until Well Rested, get up
+sounds clear
+film start bag_sleep 30
+click right
+wait 30
+expectsleeping yes
+screenshot sweet_dreams
+run summon minecraft:cat 2.5 -60 1.5
+wait 5
+server net.vg.sleepcycle.playtest.SleepFeelHooks#tameCat
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#advancement minecraft:adventure/sleep_in_bed yes
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#slept 1
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#rest 200
+wait 100
+screenshot night_fast
+waitfor 3000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect well_rested
+wait 20
+toasts clear
+screenshot rested
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#catLying
+click left @button Leave Bed
+wait 100
+film stop
+expectsleeping no
+screenshot woke_up
+heard minecraft:block.wool.place
+heard minecraft:block.amethyst_block.chime
+heard minecraft:entity.parrot.ambient
+# Second night: oversleep until Tired, then the odd yawn while awake
+run kill @e[type=minecraft:cat]
+run time set 13000
+wait 10
+aim 0.5 -59.9 2.5
+wait 5
+sounds clear
+film start tired 30
+click right
+wait 20
+expectsleeping yes
+waitfor 4000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect tired
+wait 20
+screenshot tired
+click left @button Leave Bed
+wait 440
+film stop
+heard minecraft:entity.player.breath
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#slept 2
+heard minecraft:block.wool.step
+# Master shepherds of all 7 village types, each should sell the bag in its colour for 4 emeralds
+run kill @e[type=minecraft:cat]
+run time set 6000
+run tp @s 0.5 -60 0.5 180 0
+run summon minecraft:villager -5.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:plains"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager -3.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:desert"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager -1.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:jungle"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager 0.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:savanna"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager 2.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:snow"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager 4.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:swamp"},NoAI:1b,Rotation:[0f,0f]}
+run summon minecraft:villager 6.5 -60 -2.5 {VillagerData:{profession:"minecraft:shepherd",level:5,type:"minecraft:taiga"},NoAI:1b,Rotation:[0f,0f]}
+wait 20
+chat clear
+run tp @s -5.5 -60 -0.5 180 0
+wait 5
+aim -5.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_plains
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt -5.5 -2.5 red
+run tp @s -3.5 -60 -0.5 180 0
+wait 5
+aim -3.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_desert
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt -3.5 -2.5 yellow
+run tp @s -1.5 -60 -0.5 180 0
+wait 5
+aim -1.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_jungle
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt -1.5 -2.5 lime
+run tp @s 0.5 -60 -0.5 180 0
+wait 5
+aim 0.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_savanna
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt 0.5 -2.5 orange
+run tp @s 2.5 -60 -0.5 180 0
+wait 5
+aim 2.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_snow
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt 2.5 -2.5 light_blue
+run tp @s 4.5 -60 -0.5 180 0
+wait 5
+aim 4.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_swamp
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt 4.5 -2.5 green
+run tp @s 6.5 -60 -0.5 180 0
+wait 5
+aim 6.5 -59 -2.5
+wait 5
+click right
+wait 15
+noscreen click right
+wait 15
+noscreen click right
+wait 15
+screenshot shepherd_taiga
+screen close
+wait 5
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#bagAt 6.5 -2.5 brown
+# Chest loot: roll each table 60 times (read only) and log the bags, then fill chests for a look
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#lootBags minecraft:chests/igloo_chest 60
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#lootBags minecraft:chests/pillager_outpost 60
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#lootBags minecraft:chests/village/village_snowy_house 60
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#lootBags minecraft:chests/village/village_taiga_house 60
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#lootBags minecraft:chests/village/village_shepherd 60
+run kill @e[type=minecraft:villager]
+run tp @s 0.5 -60 0.5 90 0
+run setblock -2 -60 -4 minecraft:chest[facing=east]
+run loot insert -2 -60 -4 loot minecraft:chests/igloo_chest
+run loot insert -2 -60 -4 loot minecraft:chests/igloo_chest
+run loot insert -2 -60 -4 loot minecraft:chests/igloo_chest
+run setblock -2 -60 -2 minecraft:chest[facing=east]
+run loot insert -2 -60 -2 loot minecraft:chests/pillager_outpost
+run loot insert -2 -60 -2 loot minecraft:chests/pillager_outpost
+run loot insert -2 -60 -2 loot minecraft:chests/pillager_outpost
+run setblock -2 -60 0 minecraft:chest[facing=east]
+run loot insert -2 -60 0 loot minecraft:chests/village/village_snowy_house
+run loot insert -2 -60 0 loot minecraft:chests/village/village_snowy_house
+run loot insert -2 -60 0 loot minecraft:chests/village/village_snowy_house
+run setblock -2 -60 2 minecraft:chest[facing=east]
+run loot insert -2 -60 2 loot minecraft:chests/village/village_taiga_house
+run loot insert -2 -60 2 loot minecraft:chests/village/village_taiga_house
+run loot insert -2 -60 2 loot minecraft:chests/village/village_taiga_house
+run setblock -2 -60 4 minecraft:chest[facing=east]
+run loot insert -2 -60 4 loot minecraft:chests/village/village_shepherd
+run loot insert -2 -60 4 loot minecraft:chests/village/village_shepherd
+run loot insert -2 -60 4 loot minecraft:chests/village/village_shepherd
+wait 10
+aim -1.5 -59.5 -3.5
+wait 8
+click right
+wait 15
+noscreen click right
+wait 15
+screenshot chest_igloo
+screen close
+wait 5
+aim -1.5 -59.5 -1.5
+wait 8
+click right
+wait 15
+noscreen click right
+wait 15
+screenshot chest_outpost
+screen close
+wait 5
+aim -1.5 -59.5 0.5
+wait 8
+click right
+wait 15
+noscreen click right
+wait 15
+screenshot chest_snowy_house
+screen close
+wait 5
+aim -1.5 -59.5 2.5
+wait 8
+click right
+wait 15
+noscreen click right
+wait 15
+screenshot chest_taiga_house
+screen close
+wait 5
+aim -1.5 -59.5 4.5
+wait 8
+click right
+wait 15
+noscreen click right
+wait 15
+screenshot chest_shepherd_chest
+screen close
+wait 5
+quit
