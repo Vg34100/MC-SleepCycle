@@ -101,6 +101,72 @@ public final class SleepFeelHooks {
         Playtest.note("cat lying: " + catLying(mc, args));
     }
 
+    /**
+     * expect ...#lootBags TABLE ROLLS : rolls chest loot table TABLE ROLLS times (read only, nothing is placed)
+     * and logs which sleeping bags came out; true if at least one did.
+     */
+    public static boolean lootBags(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        int rolls = Integer.parseInt(a[1]);
+        var server = mc.getSingleplayerServer();
+        ServerPlayer sp = player(mc);
+        java.util.Map<String, Integer> bags = new java.util.TreeMap<>();
+        int[] totals = new int[2];
+        server.submit(() -> {
+            net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) sp.level();
+            //#if >=26.1
+            var table = server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.LOOT_TABLE, net.minecraft.resources.Identifier.parse(a[0])));
+            //#elif >=1.21
+            //var table = server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(
+            //        net.minecraft.core.registries.Registries.LOOT_TABLE, net.minecraft.resources.ResourceLocation.parse(a[0])));
+            //#else
+            //var table = server.getLootData().getLootTable(new net.minecraft.resources.ResourceLocation(a[0]));
+            //#endif
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, sp.position())
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            for (int i = 0; i < rolls; i++) {
+                boolean hit = false;
+                for (var stack : table.getRandomItems(params)) {
+                    String id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
+                    if (id.contains("sleeping_bag")) {
+                        bags.merge(id.replace("sleepcycle:sleeping_bag_", ""), stack.getCount(), Integer::sum);
+                        hit = true;
+                    }
+                }
+                if (hit) totals[0]++;
+            }
+            totals[1] = rolls;
+        }).join();
+        Playtest.note(a[0] + ": bag in " + totals[0] + "/" + totals[1] + " chests, " + bags);
+        return totals[0] > 0;
+    }
+
+    /** expect ...#bagAt X Z COLOR : the villager nearest X Z offers sleepcycle:sleeping_bag_COLOR. */
+    public static boolean bagAt(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        double x = Double.parseDouble(a[0]), z = Double.parseDouble(a[1]);
+        ServerPlayer sp = player(mc);
+        Entity best = null;
+        for (Entity e : sp.level().getEntities(sp, sp.getBoundingBox().inflate(16))) {
+            if (!(e instanceof Merchant)) continue;
+            if (best == null || e.distanceToSqr(x, e.getY(), z) < best.distanceToSqr(x, best.getY(), z)) best = e;
+        }
+        if (best == null) return false;
+        StringBuilder all = new StringBuilder();
+        boolean found = false;
+        for (MerchantOffer offer : ((Merchant) best).getOffers()) {
+            String result = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(offer.getResult().getItem()));
+            all.append(offer.getCostA().getCount()).append(' ').append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(offer.getCostA().getItem()))
+                    .append(" -> ").append(offer.getResult().getCount()).append(' ').append(result)
+                    .append(" (max ").append(offer.getMaxUses()).append(", xp ").append(offer.getXp()).append("); ");
+            if (result.equals("sleepcycle:sleeping_bag_" + a[2])) found = true;
+        }
+        Playtest.note("villager at " + best.blockPosition() + " offers " + all);
+        return found;
+    }
+
     /** expect ...#sellsBag : a villager near the player offers a sleeping bag. */
     public static boolean sellsBag(Minecraft mc, String args) {
         ServerPlayer sp = player(mc);
