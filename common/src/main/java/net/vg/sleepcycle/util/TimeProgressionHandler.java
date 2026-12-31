@@ -37,12 +37,17 @@ public class TimeProgressionHandler {
     private static final Set<ServerPlayer> sleepingPlayers = new HashSet<>();
     private static final Map<UUID, Long> playerWakeTargets = new HashMap<>();
     private static final Map<UUID, BlockPos> bagSleepers = new HashMap<>();
+    /** Sleepers who were too cold for Well Rested this night (no campfire in a snowy place). */
+    private static final Set<UUID> restDenied = new HashSet<>();
     private static Integer originalTickSpeed = null;
     private static final int SLEEP_ADVANCEMENT_DURATION = 6000; // 5 minutes in ticks (20 ticks * 60 seconds * 5 minutes) = 6000
 
     public static void register() {
         TickEvent.SERVER_LEVEL_POST.register(TimeProgressionHandler::onWorldTick);
         PlayerEvent.PLAYER_QUIT.register(TimeProgressionHandler::onPlayerDisconnect);
+        TickEvent.PLAYER_POST.register(player -> {
+            if (player instanceof ServerPlayer serverPlayer) SleepComfort.tickPhantomTimer(serverPlayer);
+        });
 //        LifecycleEvent.SERVER_LEVEL_LOAD.register(TimeProgressionHandler::onWorldLoad);
     }
 
@@ -111,9 +116,29 @@ public class TimeProgressionHandler {
                     int playerTicksAsleep = playerSleepTicks.get(player);
                     if (ModConfigs.GRANT_BUFFS) {
                         if (!player.hasEffect(ModEffects.getWellRestedHolder()) && playerTicksAsleep >= ModConfigs.WELL_RESTED_WAIT && playerTicksAsleep < ModConfigs.TIRED_WAIT) {
-                            player.addEffect(new MobEffectInstance(ModEffects.getWellRestedHolder(), ModConfigs.WELL_RESTED_LENGTH, 0), player);
-                            playSound(player, ModSounds.WELL_RESTED_SOUND.get());
-                            SleepSounds.restedChime(player);
+                            if (!restDenied.contains(player.getUUID())) {
+                                int length = ModConfigs.WELL_RESTED_LENGTH;
+                                if (ModConfigs.CAMP_COMFORT) {
+                                    BlockPos at = player.getSleepingPos().orElse(player.blockPosition());
+                                    if (SleepComfort.nearLitCampfire(world, at)) {
+                                        length = length * 3 / 2;
+                                    } else if (SleepComfort.cold(world, at)) {
+                                        // Too cold to rest well without a fire.
+                                        restDenied.add(player.getUUID());
+                                        //? if >=26.1 {
+                                        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("sleepcycle.message.too_cold"));
+                                        //? } else {
+                                        /*player.displayClientMessage(net.minecraft.network.chat.Component.translatable("sleepcycle.message.too_cold"), true);
+                                        *///? }
+                                        length = 0;
+                                    }
+                                }
+                                if (length > 0) {
+                                    player.addEffect(new MobEffectInstance(ModEffects.getWellRestedHolder(), length, 0), player);
+                                    playSound(player, ModSounds.WELL_RESTED_SOUND.get());
+                                    SleepSounds.restedChime(player);
+                                }
+                            }
                         } else if (!player.hasEffect(ModEffects.getTiredHolder()) && playerTicksAsleep >= ModConfigs.TIRED_WAIT) {
                             player.addEffect(new MobEffectInstance(ModEffects.getTiredHolder(), ModConfigs.TIRED_LENGTH, 0), player);
                             playSound(player, ModSounds.TIRED_SOUND.get());
@@ -122,6 +147,11 @@ public class TimeProgressionHandler {
 
 
 
+                    }
+
+                    // A slow snore now and then once past the Tired mark.
+                    if (ModConfigs.SNORING && playerTicksAsleep >= ModConfigs.TIRED_WAIT && world.getRandom().nextInt(80) == 0) {
+                        SleepSounds.snore(player);
                     }
 
                     // Check for advancement condition
@@ -142,15 +172,16 @@ public class TimeProgressionHandler {
                     }
 
                 } else {
-                    // Reset player's sleep ticks if they are not sleeping
-                    if (player.hasEffect(ModEffects.getWellRestedHolder())) {
+                    // Reset player's sleep ticks if they are not sleeping. The sleep counts once, on waking.
+                    boolean justWoke = sleepingPlayers.remove(player);
+                    if (justWoke && player.hasEffect(ModEffects.getWellRestedHolder())) {
                         player.awardStat(ModStats.WELL_RESTED_SLEEPS.get(), 1);
                     }
-                    if (player.hasEffect(ModEffects.getTiredHolder())) {
+                    if (justWoke && player.hasEffect(ModEffects.getTiredHolder())) {
                         player.awardStat(ModStats.TIRED_SLEEPS.get(), 1);
                     }
                     playerSleepTicks.remove(player);
-                    sleepingPlayers.remove(player);
+                    restDenied.remove(player.getUUID());
                     playerWakeTargets.remove(player.getUUID());
                     BlockPos bag = bagSleepers.remove(player.getUUID());
                     if (bag != null) SleepSounds.bagRustle(world, bag, 1.2F);

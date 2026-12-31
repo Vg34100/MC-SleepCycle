@@ -120,3 +120,23 @@ tasks.named('processResources') {
         }
     }
 }
+
+// The firefly bush (night ambience) arrived in 1.21.5; older targets use a low amethyst chime.
+// Loot tables used plural directories before 1.21.
+tasks.named('processResources') {
+    doLast {
+        if (!stonecutter.eval(stonecutter.current.version, '<26.1')) return
+        def sounds = new File(destinationDir, 'assets/sleepcycle/sounds.json')
+        def json = new JsonSlurper().parse(sounds)
+        def night = json['ambient.sleep.night']
+        if (night == null) throw new GradleException('Missing ambient.sleep.night sound')
+        night.sounds = [[name: 'minecraft:block.amethyst_block.chime', type: 'event', pitch: 0.55]]
+        sounds.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
+        if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
+            def loot = new File(destinationDir, 'data/sleepcycle/loot_table')
+            if (loot.isDirectory() && !loot.renameTo(new File(destinationDir, 'data/sleepcycle/loot_tables'))) {
+                throw new GradleException("Could not migrate ${loot}")
+            }
+        }
+    }
+}

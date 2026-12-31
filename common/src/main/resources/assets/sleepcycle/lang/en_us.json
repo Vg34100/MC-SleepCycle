@@ -1,11 +1,9 @@
 {
   "effect.sleepcycle.well_rested": "Well Rested",
   "effect.sleepcycle.tired": "Tired",
-
   "sounds.sleepcycle.well_rested": "Rested well",
   "sounds.sleepcycle.tired": "Tired",
   "sounds.sleepcycle.metal_detector_found_ore": "Metal Detector Jingle",
-
   "advancement.sleepcycle.root.title": "Ready to Sleep",
   "advancements.sleepcycle.root.description": "Make a bed",
   "advancements.sleepcycle.well_rested.title": "Well Rested",
@@ -14,64 +12,43 @@
   "advancements.sleepcycle.tired.description": "Gain the Tired effect",
   "advancements.sleepcycle.sleep_5_min.title": "Heavy Sleeper",
   "advancements.sleepcycle.sleep_5_min.description": "Sleep for a decently long time",
-
   "stat.sleepcycle.time_slept": "Time Slept",
   "stat.sleepcycle.well_rested_sleeps": "Well Rested Sleeps",
   "stat.sleepcycle.tired_sleeps": "Tired Sleeps",
   "stat.sleepcycle.health_regained": "Health Regained While Sleeping",
-
-
-
-
   "sleep.change.camera.pos": "Sleeping Camera",
   "tooltip.sleep.change.camera.pos": "Enables or disables the adjusted camera position when laying in bed. (Default: true)",
-
   "sleep.sleep.button.height": "Sleep Button Height",
   "tooltip.sleep.sleep.button.height": "Adjusts the height of the 'Leave Bed' button when laying in bed. (Default: 30)",
-
   "sleep.allow.day.sleep": "Allow Day Sleeping",
   "tooltip.sleep.allow.day.sleep": "Enables or disables the player's ability to sleep during the day. (Default: true)",
-
   "sleep.grant.buffs": "Sleeping Grants Buffs",
   "tooltip.sleep.grant.buffs": "Enables or disables buffs to players during sleeping. (Default: true)",
-
   "sleep.do.regeneration": "Sleep Regeneration",
   "tooltip.sleep.do.regeneration": "Enables or disables health regeneration while sleeping. (Default: true)",
-
   "sleep.change.tick.speed": "Sleep Tick Speed",
   "tooltip.sleep.change.tick.speed": "Enables or disables the increased tick speed while sleeping. (Default: true)",
-
   "sleep.day.skip.speed": "Day Skip Speed",
   "tooltip.sleep.day.skip.speed": "Number of ticks the time of day advances per tick while sleeping. (Default: 25.0)",
-
   "sleep.sleep.tick.multiplier": "Sleep Tick Multiplier",
   "tooltip.sleep.sleep.tick.multiplier": "Multiplier for if the random tick speed should be further increased while sleeping. (Default: 1.0)",
-
   "sleep.well.rested.wait": "Well Rested Wait",
   "tooltip.sleep.well.rested.wait": "Time to wait before the 'Well Rested' status is applied during sleep. (Default: 240)",
-
   "sleep.tired.wait": "Tired Wait",
   "tooltip.sleep.tired.wait": "Time to wait before the 'Tired' status is applied during sleep. (Default: 350)",
-
   "sleep.well.rested.length": "Well Rested Length",
   "tooltip.sleep.well.rested.length": "Duration of the 'Well Rested' status from sleeping. (Default: 2400)",
-
   "sleep.tired.length": "Tired Length",
   "tooltip.sleep.tired.length": "Duration of the 'Tired' status from sleeping. (Default: 600)",
-
   "sleep.tick.per.tick": "Ticks per Tick",
   "tooltip.sleep.tick.per.tick": "The amount of times to tick per server tick. A value of two affectively doubles the playing speed. (Default: 1)",
-
-
   "gui.reset": "Reset",
   "config.general.title": "Sleep Cycle Settings",
   "config.server.title": "Server Settings",
   "config.client.title": "Client Settings",
   "config.experimental.title": "Experimental Settings",
-
   "item.sleepcycle.sleeping_bag": "Sleeping Bag",
   "block.sleepcycle.sleeping_bag": "Sleeping Bag",
-
   "item.sleepcycle.sleeping_bag_white": "White Sleeping Bag",
   "item.sleepcycle.sleeping_bag_orange": "Orange Sleeping Bag",
   "item.sleepcycle.sleeping_bag_magenta": "Magenta Sleeping Bag",
@@ -88,7 +65,6 @@
   "item.sleepcycle.sleeping_bag_green": "Green Sleeping Bag",
   "item.sleepcycle.sleeping_bag_red": "Red Sleeping Bag",
   "item.sleepcycle.sleeping_bag_black": "Black Sleeping Bag",
-
   "block.sleepcycle.sleeping_bag_white": "White Sleeping Bag",
   "block.sleepcycle.sleeping_bag_orange": "Orange Sleeping Bag",
   "block.sleepcycle.sleeping_bag_magenta": "Magenta Sleeping Bag",
@@ -105,14 +81,38 @@
   "block.sleepcycle.sleeping_bag_green": "Green Sleeping Bag",
   "block.sleepcycle.sleeping_bag_red": "Red Sleeping Bag",
   "block.sleepcycle.sleeping_bag_black": "Black Sleeping Bag",
-
   "sleepcycle.sleep_button.dawn": "Dawn",
   "sleepcycle.sleep_button.noon": "Noon",
   "sleepcycle.sleep_button.dusk": "Dusk",
   "sleepcycle.sleep_button.night": "Night",
-
   "config.jade.plugin_sleepcycle.sleeping_bag": "Sleeping Bag",
   "jade.sleepcycle.sleeping_bag.sleeper": "Sleeping: %s",
   "jade.sleepcycle.sleeping_bag.occupied": "In use",
-  "jade.sleepcycle.sleeping_bag.no_spawn": "Doesn't set spawn point"
+  "jade.sleepcycle.sleeping_bag.no_spawn": "Doesn't set spawn point",
+  "subtitles.sleepcycle.well_rested": "Player feels rested",
+  "subtitles.sleepcycle.tired": "Player feels tired",
+  "subtitles.sleepcycle.block.sleeping_bag.rustle": "Sleeping bag rustles",
+  "subtitles.sleepcycle.entity.player.rested_chime": "Player wakes rested",
+  "subtitles.sleepcycle.entity.player.sigh": "Player sighs",
+  "subtitles.sleepcycle.entity.player.yawn": "Player yawns",
+  "subtitles.sleepcycle.entity.player.snore": "Player snores",
+  "subtitles.sleepcycle.ambient.sleep.night": "Night sounds",
+  "subtitles.sleepcycle.ambient.sleep.dawn_chorus": "Birds sing",
+  "sleepcycle.message.too_cold": "Too cold to rest well without a campfire nearby",
+  "advancements.sleepcycle.camp_out.title": "Camping Trip",
+  "advancements.sleepcycle.camp_out.description": "Sleep in a sleeping bag in 5 different biomes",
+  "sleep.camp.comfort": "Campfire Comfort",
+  "tooltip.sleep.camp.comfort": "Sleeping within 5 blocks of a lit campfire makes Well Rested last 50% longer. In snowy biomes you only wake Well Rested with a campfire nearby. (Default: true)",
+  "sleep.phantom.tie.in": "Phantom Tie-In",
+  "tooltip.sleep.phantom.tie.in": "Well Rested keeps the time since rest at zero, so no phantoms. Tired makes it climb twice as fast. (Default: true)",
+  "sleep.snoring": "Snoring",
+  "tooltip.sleep.snoring": "Players asleep past the Tired mark snore now and then. (Default: true)",
+  "sleep.bag.pickup": "Sneak to Pick Up Bags",
+  "tooltip.sleep.bag.pickup": "Sneak and use an empty sleeping bag to roll it back into your inventory. (Default: true)",
+  "sleep.abandoned.camps": "Abandoned Camps",
+  "tooltip.sleep.abandoned.camps": "Small abandoned camps generate in new taiga, snowy plains and badlands chunks. (Default: true)",
+  "sleep.particles": "Sleep Particles",
+  "tooltip.sleep.particles": "Shows a small Z above sleeping players and villagers now and then. (Default: true)",
+  "sleep.tired.cue": "Tired Vignette",
+  "tooltip.sleep.tired.cue": "Darkens the screen edges a little while Tired. (Default: true)"
 }

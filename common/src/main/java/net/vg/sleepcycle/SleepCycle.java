@@ -21,6 +21,7 @@ public final class SleepCycle {
         ModEffects.register();
         // sounds
         ModSounds.register();
+        net.vg.sleepcycle.particle.ModParticles.register();
         // criteria
         ModCriteria.register();
 

@@ -9,6 +9,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.vg.sleepcycle.effect.ModEffects;
+import net.vg.sleepcycle.sounds.ModSounds;
+import net.vg.sleepcycle.config.ModConfigs;
 
 /**
  * Client-only sleep ambience: night sounds that fade out as the night fast-forwards,
@@ -24,11 +26,19 @@ public final class SleepFeel {
     private static int chorusLeft;
     private static int chorusDelay;
     private static int yawnCooldown = 400;
+    /** Vignette strength held while Tired (vanilla eases it between 0 in daylight and 1 in the dark). */
+    private static final float TIRED_VIGNETTE = 0.5F;
 
     private SleepFeel() {}
 
     public static void init() {
         ClientTickEvent.CLIENT_POST.register(SleepFeel::tick);
+    }
+
+    /** The Z particle uses vanilla's heart particle behaviour with its own sprite. Call early on the client. */
+    public static void registerParticles() {
+        dev.architectury.registry.client.particle.ParticleProviderRegistry.register(
+                net.vg.sleepcycle.particle.ModParticles.SLEEP_Z, sprites -> new net.minecraft.client.particle.HeartParticle.Provider(sprites));
     }
 
     private static void tick(Minecraft mc) {
@@ -64,16 +74,39 @@ public final class SleepFeel {
             chorusDelay = 12;
         }
         if (chorusLeft > 0 && --chorusDelay <= 0) {
-            play(mc, player, SoundEvents.PARROT_AMBIENT, 0.45F, 1.25F + RANDOM.nextFloat() * 0.5F);
+            play(mc, player, ModSounds.DAWN_CHORUS.get(), 0.45F, 1.25F + RANDOM.nextFloat() * 0.5F);
             chorusLeft--;
             chorusDelay = 5 + RANDOM.nextInt(12);
         }
         wasSleeping = sleeping;
 
+        // A small Z now and then above sleeping players and villagers.
+        if (ModConfigs.SLEEP_PARTICLES) {
+            for (net.minecraft.world.entity.Entity entity : mc.level.entitiesForRendering()) {
+                if (!(entity instanceof net.minecraft.world.entity.LivingEntity living) || !living.isSleeping()) continue;
+                if (living == player && mc.options.getCameraType().isFirstPerson()) continue;
+                if (living.distanceToSqr(player) > 32 * 32 || RANDOM.nextInt(60) != 0) continue;
+                net.minecraft.world.phys.Vec3 head = living.getSleepingPos()
+                        .map(pos -> new net.minecraft.world.phys.Vec3(pos.getX() + 0.5D, pos.getY() + 0.6D, pos.getZ() + 0.5D))
+                        .orElse(living.position().add(0.0D, 0.6D, 0.0D));
+                mc.level.addParticle(net.vg.sleepcycle.particle.ModParticles.SLEEP_Z.get(),
+                        head.x + (RANDOM.nextDouble() - 0.5D) * 0.3D, head.y, head.z + (RANDOM.nextDouble() - 0.5D) * 0.3D, 0.0D, 0.0D, 0.0D);
+            }
+        }
+
+        // Tired: vanilla's own screen-edge vignette, held a little darker.
+        if (ModConfigs.TIRED_CUE && player.hasEffect(ModEffects.getTiredHolder())) {
+            //? if >=26.2 {
+            /*mc.gui.hud.vignetteBrightness = Math.max(mc.gui.hud.vignetteBrightness, TIRED_VIGNETTE);
+            *///? } else {
+            mc.gui.vignetteBrightness = Math.max(mc.gui.vignetteBrightness, TIRED_VIGNETTE);
+            //? }
+        }
+
         // The odd yawn while Tired and awake.
         if (!sleeping && player.hasEffect(ModEffects.getTiredHolder())) {
             if (--yawnCooldown <= 0) {
-                play(mc, player, SoundEvents.PLAYER_BREATH, 0.5F, 0.55F + RANDOM.nextFloat() * 0.1F);
+                play(mc, player, ModSounds.YAWN.get(), 1.0F, 0.92F + RANDOM.nextFloat() * 0.16F);
                 yawnCooldown = 900 + RANDOM.nextInt(900);
             }
         } else if (yawnCooldown < 200) {
@@ -89,19 +122,11 @@ public final class SleepFeel {
     }
 
     private static SoundEvent nightSound() {
-        //? if >=26.1 {
-        return SoundEvents.FIREFLY_BUSH_IDLE;
-        //? } else {
-        /*return SoundEvents.AMETHYST_BLOCK_CHIME;
-        *///? }
+        return ModSounds.NIGHT_AMBIENCE.get();
     }
 
     private static float nightPitch() {
-        //? if >=26.1 {
         return 0.9F + RANDOM.nextFloat() * 0.2F;
-        //? } else {
-        /*return 0.5F + RANDOM.nextFloat() * 0.15F;
-        *///? }
     }
 
     private static void play(Minecraft mc, LocalPlayer player, SoundEvent sound, float volume, float pitch) {

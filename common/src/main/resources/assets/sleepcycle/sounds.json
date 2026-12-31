@@ -1,5 +1,6 @@
 {
   "well_rested": {
+    "subtitle": "subtitles.sleepcycle.well_rested",
     "sounds": [
       {
         "name": "sleepcycle:well_rested"
@@ -7,10 +8,54 @@
     ]
   },
   "tired": {
+    "subtitle": "subtitles.sleepcycle.tired",
     "sounds": [
       {
         "name": "sleepcycle:tired"
       }
+    ]
+  },
+  "block.sleeping_bag.rustle": {
+    "subtitle": "subtitles.sleepcycle.block.sleeping_bag.rustle",
+    "sounds": [
+      { "name": "minecraft:block.wool.place", "type": "event", "pitch": 0.85, "volume": 0.8 },
+      { "name": "minecraft:block.wool.break", "type": "event", "pitch": 0.8, "volume": 0.7 }
+    ]
+  },
+  "entity.player.rested_chime": {
+    "subtitle": "subtitles.sleepcycle.entity.player.rested_chime",
+    "sounds": [
+      { "name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.2 }
+    ]
+  },
+  "entity.player.sigh": {
+    "subtitle": "subtitles.sleepcycle.entity.player.sigh",
+    "sounds": [
+      { "name": "minecraft:entity.player.breath", "type": "event", "pitch": 0.55, "volume": 0.7 }
+    ]
+  },
+  "entity.player.yawn": {
+    "subtitle": "subtitles.sleepcycle.entity.player.yawn",
+    "sounds": [
+      { "name": "minecraft:entity.player.breath", "type": "event", "pitch": 0.6, "volume": 0.5 }
+    ]
+  },
+  "entity.player.snore": {
+    "subtitle": "subtitles.sleepcycle.entity.player.snore",
+    "sounds": [
+      { "name": "minecraft:entity.fox.sleep", "type": "event", "pitch": 0.6, "volume": 0.6 }
+    ]
+  },
+  "ambient.sleep.night": {
+    "subtitle": "subtitles.sleepcycle.ambient.sleep.night",
+    "sounds": [
+      { "name": "minecraft:block.firefly_bush.idle", "type": "event" }
+    ]
+  },
+  "ambient.sleep.dawn_chorus": {
+    "subtitle": "subtitles.sleepcycle.ambient.sleep.dawn_chorus",
+    "sounds": [
+      { "name": "minecraft:entity.parrot.ambient", "type": "event" }
     ]
   }
 }

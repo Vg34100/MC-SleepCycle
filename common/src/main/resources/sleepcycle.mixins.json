@@ -12,7 +12,9 @@
     "MinecraftServerMixin",
     "PlayerTickMixin",
     "ServerPlayerSleepMixin",
-    "SleepStatusMixin"
+    "SleepStatusMixin",
+    "CatGiftMixin",
+    "ChunkDecorationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

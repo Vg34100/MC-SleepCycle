@@ -14,5 +14,8 @@ public final class SleepCycleForge {
         EventBuses.registerModEventBus(Constants.MOD_ID, FMLJavaModLoadingContext.get().getModEventBus());
         SleepCycle.init();
         MinecraftForge.EVENT_BUS.register(new DaySleep());
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            net.vg.sleepcycle.client.SleepFeel.registerParticles();
+        }
     }
 }
