@@ -69,9 +69,10 @@ public final class AbandonedCamp {
             for (int dz = -2; dz <= 2; dz++) {
                 BlockPos ground = center.offset(dx, -1, dz);
                 BlockState below = level.getBlockState(ground);
-                if (!level.getFluidState(ground).isEmpty() || !level.getFluidState(ground.above()).isEmpty()) return false;
-                if (!natural(below) || !replaceable(level.getBlockState(ground.above()))) return false;
-                if (replaceable(level.getBlockState(ground)) || !solid(level, ground.below())) return false;
+                if (!level.getFluidState(ground).isEmpty() || !level.getFluidState(ground.above()).isEmpty()) return reject("water at " + ground);
+                if (!natural(below)) return reject("not natural ground at " + ground + ": " + below);
+                if (!replaceable(level.getBlockState(ground.above()))) return reject("blocked at " + ground.above() + ": " + level.getBlockState(ground.above()));
+                if (!solid(level, ground.below())) return reject("hollow under " + ground);
             }
         }
         Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
@@ -82,7 +83,8 @@ public final class AbandonedCamp {
             for (int dz = -1; dz <= 1; dz++) {
                 if ((dx != 0 || dz != 0) && random.nextInt(3) == 0) continue;
                 BlockPos ground = center.offset(dx, -1, dz);
-                if (level.getBlockState(ground).is(BlockTags.DIRT) || level.getBlockState(ground).is(Blocks.SNOW_BLOCK)) {
+                BlockState was = level.getBlockState(ground);
+                if (was.is(Blocks.GRASS_BLOCK) || was.is(Blocks.DIRT) || was.is(Blocks.PODZOL) || was.is(Blocks.SNOW_BLOCK) || was.is(BlockTags.DIRT)) {
                     set(level, ground, Blocks.COARSE_DIRT.defaultBlockState());
                 }
                 set(level, ground.above(), Blocks.AIR.defaultBlockState());
@@ -111,9 +113,18 @@ public final class AbandonedCamp {
         return true;
     }
 
+    /** Why the last {@link #place} call refused its spot (for tests and debugging). */
+    public static String lastReject = "";
+
+    private static boolean reject(String why) {
+        lastReject = why;
+        return false;
+    }
+
     private static boolean natural(BlockState state) {
-        return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(BlockTags.TERRACOTTA)
-                || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.GRAVEL);
+        return state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL)
+                || state.is(Blocks.ROOTED_DIRT) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL)
+                || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.TERRACOTTA) || state.is(BlockTags.DIRT) || state.is(BlockTags.TERRACOTTA);
     }
 
     private static boolean replaceable(BlockState state) {
