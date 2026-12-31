@@ -44,10 +44,10 @@ wait 100
 film stop
 expectsleeping no
 screenshot woke_up
-heard minecraft:block.wool.place
-heard minecraft:block.firefly_bush.idle
-heard minecraft:block.amethyst_block.chime
-heard minecraft:entity.parrot.ambient
+heard sleepcycle:block.sleeping_bag.rustle
+heard sleepcycle:ambient.sleep.night
+heard sleepcycle:entity.player.rested_chime
+heard sleepcycle:ambient.sleep.dawn_chorus
 # Second night: oversleep until Tired, then the odd yawn while awake
 run kill @e[type=minecraft:cat]
 run time set 13000
@@ -65,7 +65,8 @@ screenshot tired
 click left @button Leave Bed
 wait 440
 film stop
-heard minecraft:entity.player.breath
+heard sleepcycle:entity.player.yawn
+heard sleepcycle:entity.player.sigh
 expect net.vg.sleepcycle.playtest.SleepFeelHooks#slept 2
 # Master shepherd (snowy village) sells a light blue sleeping bag
 run time set 6000
