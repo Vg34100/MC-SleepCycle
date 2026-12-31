@@ -204,11 +204,27 @@ public class SimpleConfig {
         if (!broken) {
             try {
                 loadConfig();
+                addMissingKeys();
             } catch (Exception e) {
                 LOGGER.error(identifier + " failed to load!");
                 LOGGER.trace(e);
                 broken = true;
             }
+        }
+    }
+
+    /** Writes options added in a newer version (with their comments) into an older file; keeps the user's values. */
+    private void addMissingKeys() {
+        Map<String, ConfigEntry> defaults = new LinkedHashMap<>();
+        try (Scanner reader = new Scanner(request.getConfig())) {
+            StringBuilder comment = new StringBuilder();
+            for (int line = 1; reader.hasNextLine(); line++) {
+                comment = parseConfigEntry(reader.nextLine(), line, comment, defaults);
+            }
+        }
+        if (!config.keySet().containsAll(defaults.keySet())) {
+            LOGGER.info("Config '{}' gets the options it was missing", request.filename);
+            save();
         }
     }
 
