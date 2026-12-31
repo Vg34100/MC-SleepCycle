@@ -24,6 +24,14 @@ public class ModConfigs {
     public static int WELL_RESTED_LENGTH;
     public static int TIRED_LENGTH;
 
+    public static boolean CAMP_COMFORT = true;
+    public static boolean PHANTOM_TIE_IN = true;
+    public static boolean SNORING = true;
+    public static boolean BAG_PICKUP = true;
+    public static boolean ABANDONED_CAMPS = true;
+    public static boolean SLEEP_PARTICLES = true;
+    public static boolean TIRED_CUE = true;
+
     // experimental
     public static int TICKS_PER_TICK;
 
@@ -97,6 +105,38 @@ public class ModConfigs {
                 "Default: true"
         ));
 
+        configs.addKeyValuePair(new Pair<>("sleep.camp.comfort", true), Arrays.asList(
+                "Sleeping within 5 blocks of a lit campfire makes Well Rested last half as long again.",
+                "In snowy places (where snow falls) Well Rested needs a lit campfire close by.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.phantom.tie.in", true), Arrays.asList(
+                "While Well Rested, the time since rest stays at 0, so no phantoms. While Tired it climbs twice as fast.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.snoring", true), Arrays.asList(
+                "Players who sleep past the Tired mark snore now and then.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.bag.pickup", true), Arrays.asList(
+                "Sneak and use an empty sleeping bag with an empty hand to roll it back into your inventory.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.abandoned.camps", true), Arrays.asList(
+                "Small abandoned camps (burnt-out campfire, sleeping bag, barrel) generate in new taiga, snowy plains and badlands chunks.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.particles", true), Arrays.asList(
+                "Small Z particles above sleeping players and villagers.",
+                "Client-side setting.",
+                "Default: true"
+        ));
+        configs.addKeyValuePair(new Pair<>("sleep.tired.cue", true), Arrays.asList(
+                "A faint dark vignette at the screen edges while Tired.",
+                "Client-side setting.",
+                "Default: true"
+        ));
+
         // Experimental
         configs.addKeyValuePair(new Pair<>("sleep.tick.per.tick", 1), Arrays.asList(
                 "*Experimental Settings*",
@@ -125,7 +165,15 @@ public class ModConfigs {
         SLEEP_TICK_MULTIPLIER = CONFIG.getOrDefault("sleep.sleep.tick.multiplier", 1.0d);
 
 
+        CAMP_COMFORT = CONFIG.getOrDefault("sleep.camp.comfort", true);
+        PHANTOM_TIE_IN = CONFIG.getOrDefault("sleep.phantom.tie.in", true);
+        SNORING = CONFIG.getOrDefault("sleep.snoring", true);
+        BAG_PICKUP = CONFIG.getOrDefault("sleep.bag.pickup", true);
+        ABANDONED_CAMPS = CONFIG.getOrDefault("sleep.abandoned.camps", true);
+
         // Client Settings
+        SLEEP_PARTICLES = CONFIG.getOrDefault("sleep.particles", true);
+        TIRED_CUE = CONFIG.getOrDefault("sleep.tired.cue", true);
         CHANGE_CAMERA_POS = CONFIG.getOrDefault("sleep.change.camera.pos", true);
         SLEEP_BUTTON_HEIGHT = CONFIG.getOrDefault("sleep.sleep.button.height", 30);
 
@@ -148,6 +196,13 @@ public class ModConfigs {
         CONFIG.set("sleep.change.tick.speed", CHANGE_TICK_SPEED);
 
         CONFIG.set("sleep.tick.per.tick", TICKS_PER_TICK);
+        CONFIG.set("sleep.camp.comfort", CAMP_COMFORT);
+        CONFIG.set("sleep.phantom.tie.in", PHANTOM_TIE_IN);
+        CONFIG.set("sleep.snoring", SNORING);
+        CONFIG.set("sleep.bag.pickup", BAG_PICKUP);
+        CONFIG.set("sleep.abandoned.camps", ABANDONED_CAMPS);
+        CONFIG.set("sleep.particles", SLEEP_PARTICLES);
+        CONFIG.set("sleep.tired.cue", TIRED_CUE);
 
 
         CONFIG.set("sleep.sleep.button.height", SLEEP_BUTTON_HEIGHT);

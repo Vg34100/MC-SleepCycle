@@ -36,9 +36,24 @@ public class ClientOptionScreen extends SleepCycleOptionsScreen {
                 value -> ModConfigs.SLEEP_BUTTON_HEIGHT = value
         );
 
+        OptionInstance<Boolean> sleep_particles = OptionInstance.createBoolean(
+                "sleep.particles",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.particles")),
+                ModConfigs.SLEEP_PARTICLES,
+                value -> ModConfigs.SLEEP_PARTICLES = value
+        );
+        OptionInstance<Boolean> tired_cue = OptionInstance.createBoolean(
+                "sleep.tired.cue",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.tired.cue")),
+                ModConfigs.TIRED_CUE,
+                value -> ModConfigs.TIRED_CUE = value
+        );
+
         OptionInstance<?>[] options = new OptionInstance[]{
                 changeCameraPos,
-                sleepButtonHeight
+                sleepButtonHeight,
+                sleep_particles,
+                tired_cue
         };
 
         this.list.addSmall(options);

@@ -115,6 +115,38 @@ public class ServerOptionScreen extends SleepCycleOptionsScreen {
                 value -> ModConfigs.SLEEP_TICK_MULTIPLIER = value
         );
 
+        OptionInstance<Boolean> camp_comfort = OptionInstance.createBoolean(
+                "sleep.camp.comfort",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.camp.comfort")),
+                ModConfigs.CAMP_COMFORT,
+                value -> ModConfigs.CAMP_COMFORT = value
+        );
+        OptionInstance<Boolean> phantom_tie_in = OptionInstance.createBoolean(
+                "sleep.phantom.tie.in",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.phantom.tie.in")),
+                ModConfigs.PHANTOM_TIE_IN,
+                value -> ModConfigs.PHANTOM_TIE_IN = value
+        );
+        OptionInstance<Boolean> snoring = OptionInstance.createBoolean(
+                "sleep.snoring",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.snoring")),
+                ModConfigs.SNORING,
+                value -> ModConfigs.SNORING = value
+        );
+        OptionInstance<Boolean> bag_pickup = OptionInstance.createBoolean(
+                "sleep.bag.pickup",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.bag.pickup")),
+                ModConfigs.BAG_PICKUP,
+                value -> ModConfigs.BAG_PICKUP = value
+        );
+
+        OptionInstance<Boolean> abandoned_camps = OptionInstance.createBoolean(
+                "sleep.abandoned.camps",
+                OptionInstance.cachedConstantTooltip(Component.translatable("tooltip.sleep.abandoned.camps")),
+                ModConfigs.ABANDONED_CAMPS,
+                value -> ModConfigs.ABANDONED_CAMPS = value
+        );
+
         OptionInstance<?>[] options = new OptionInstance[]{
                 allowDaySleeping,
                 grantBuffs,
@@ -125,7 +157,12 @@ public class ServerOptionScreen extends SleepCycleOptionsScreen {
                 wellRestedLength,
                 tiredLength,
                 daySkipSpeed,
-                sleepTickSpeed
+                sleepTickSpeed,
+                camp_comfort,
+                phantom_tie_in,
+                snoring,
+                bag_pickup,
+                abandoned_camps
         };
 
         this.list.addSmall(options);
