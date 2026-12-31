@@ -32,6 +32,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.vg.sleepcycle.block.entity.ModBlockEntities;
 import net.vg.sleepcycle.block.entity.SleepingBagBlockEntity;
 import net.vg.sleepcycle.util.TimeProgressionHandler;
+import net.vg.sleepcycle.advancement.CampAdvancement;
+import net.vg.sleepcycle.config.ModConfigs;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class SleepingBagBlock extends BedBlock implements EntityBlock {
@@ -78,6 +81,19 @@ public class SleepingBagBlock extends BedBlock implements EntityBlock {
                 }
             }
 
+            // Sneak + use with an empty hand rolls an empty bag straight back into the inventory.
+            if (ModConfigs.BAG_PICKUP && player.isShiftKeyDown() && !blockState.getValue(OCCUPIED)) {
+                BlockPos foot = blockPos.relative(blockState.getValue(FACING).getOpposite());
+                level.removeBlock(blockPos, false);
+                if (level.getBlockState(foot).is(this)) level.removeBlock(foot, false);
+                if (!player.getAbilities().instabuild) {
+                    ItemStack bag = new ItemStack(this.asItem());
+                    if (!player.getInventory().add(bag)) Block.popResource(level, blockPos, bag);
+                }
+                SleepSounds.bagRustle(level, blockPos, 1.3F);
+                return InteractionResult.SUCCESS;
+            }
+
             //? if >=26.1 {
             BedRule bedRule = level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, blockPos);
             //? if >=26.3 {
@@ -107,6 +123,7 @@ public class SleepingBagBlock extends BedBlock implements EntityBlock {
                     sleepBookkeeping(serverPlayer, (ServerLevel) level);
                     SleepSounds.bagRustle(level, blockPos, 1.0F);
                     TimeProgressionHandler.markBagSleeper(serverPlayer, blockPos);
+                    CampAdvancement.bagSleep(serverPlayer, (ServerLevel) level, blockPos);
                     TimeProgressionHandler.addWorld((ServerLevel) level);
                 }
                 return InteractionResult.SUCCESS;

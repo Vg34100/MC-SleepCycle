@@ -1,0 +1,330 @@
+{
+  "criteria": {
+    "minecraft:plains": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:sunflower_plains": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:snowy_plains": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:ice_spikes": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:desert": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:swamp": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:mangrove_swamp": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:flower_forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:birch_forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:dark_forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:pale_garden": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:old_growth_birch_forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:old_growth_pine_taiga": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:old_growth_spruce_taiga": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:taiga": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:snowy_taiga": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:savanna": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:savanna_plateau": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:windswept_hills": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:windswept_gravelly_hills": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:windswept_forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:windswept_savanna": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:jungle": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:sparse_jungle": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:bamboo_jungle": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:badlands": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:eroded_badlands": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:wooded_badlands": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:meadow": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:cherry_grove": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:grove": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:snowy_slopes": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:frozen_peaks": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:jagged_peaks": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:stony_peaks": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:river": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:frozen_river": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:beach": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:snowy_beach": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:stony_shore": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:warm_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:lukewarm_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:deep_lukewarm_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:deep_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:cold_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:deep_cold_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:frozen_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:deep_frozen_ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:mushroom_fields": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:dripstone_caves": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:lush_caves": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft:deep_dark": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "minecraft:plains"
+    ],
+    [
+      "minecraft:sunflower_plains"
+    ],
+    [
+      "minecraft:snowy_plains"
+    ],
+    [
+      "minecraft:ice_spikes"
+    ],
+    [
+      "minecraft:desert"
+    ],
+    [
+      "minecraft:swamp"
+    ],
+    [
+      "minecraft:mangrove_swamp"
+    ],
+    [
+      "minecraft:forest"
+    ],
+    [
+      "minecraft:flower_forest"
+    ],
+    [
+      "minecraft:birch_forest"
+    ],
+    [
+      "minecraft:dark_forest"
+    ],
+    [
+      "minecraft:pale_garden"
+    ],
+    [
+      "minecraft:old_growth_birch_forest"
+    ],
+    [
+      "minecraft:old_growth_pine_taiga"
+    ],
+    [
+      "minecraft:old_growth_spruce_taiga"
+    ],
+    [
+      "minecraft:taiga"
+    ],
+    [
+      "minecraft:snowy_taiga"
+    ],
+    [
+      "minecraft:savanna"
+    ],
+    [
+      "minecraft:savanna_plateau"
+    ],
+    [
+      "minecraft:windswept_hills"
+    ],
+    [
+      "minecraft:windswept_gravelly_hills"
+    ],
+    [
+      "minecraft:windswept_forest"
+    ],
+    [
+      "minecraft:windswept_savanna"
+    ],
+    [
+      "minecraft:jungle"
+    ],
+    [
+      "minecraft:sparse_jungle"
+    ],
+    [
+      "minecraft:bamboo_jungle"
+    ],
+    [
+      "minecraft:badlands"
+    ],
+    [
+      "minecraft:eroded_badlands"
+    ],
+    [
+      "minecraft:wooded_badlands"
+    ],
+    [
+      "minecraft:meadow"
+    ],
+    [
+      "minecraft:cherry_grove"
+    ],
+    [
+      "minecraft:grove"
+    ],
+    [
+      "minecraft:snowy_slopes"
+    ],
+    [
+      "minecraft:frozen_peaks"
+    ],
+    [
+      "minecraft:jagged_peaks"
+    ],
+    [
+      "minecraft:stony_peaks"
+    ],
+    [
+      "minecraft:river"
+    ],
+    [
+      "minecraft:frozen_river"
+    ],
+    [
+      "minecraft:beach"
+    ],
+    [
+      "minecraft:snowy_beach"
+    ],
+    [
+      "minecraft:stony_shore"
+    ],
+    [
+      "minecraft:warm_ocean"
+    ],
+    [
+      "minecraft:lukewarm_ocean"
+    ],
+    [
+      "minecraft:deep_lukewarm_ocean"
+    ],
+    [
+      "minecraft:ocean"
+    ],
+    [
+      "minecraft:deep_ocean"
+    ],
+    [
+      "minecraft:cold_ocean"
+    ],
+    [
+      "minecraft:deep_cold_ocean"
+    ],
+    [
+      "minecraft:frozen_ocean"
+    ],
+    [
+      "minecraft:deep_frozen_ocean"
+    ],
+    [
+      "minecraft:mushroom_fields"
+    ],
+    [
+      "minecraft:dripstone_caves"
+    ],
+    [
+      "minecraft:lush_caves"
+    ],
+    [
+      "minecraft:deep_dark"
+    ]
+  ]
+}

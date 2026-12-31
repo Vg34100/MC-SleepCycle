@@ -1,0 +1,27 @@
+{
+  "parent": "sleepcycle:root",
+  "criteria": {
+    "camped": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.sleepcycle.camp_out.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sleepcycle:sleeping_bag_green"
+    },
+    "title": {
+      "translate": "advancements.sleepcycle.camp_out.title"
+    }
+  },
+  "requirements": [
+    [
+      "camped"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
