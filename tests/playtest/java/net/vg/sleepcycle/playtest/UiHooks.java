@@ -14,6 +14,11 @@ public final class UiHooks {
         Playtest.setScreen(mc, new net.vg.sleepcycle.client.gui.screen.option.MainOptionScreen(null));
     }
 
+    /** client ...#subtitles on|off : the Subtitles accessibility option. playtest-allow: setup: show subtitles for the sound screenshots */
+    public static void subtitles(Minecraft mc, String args) {
+        mc.options.showSubtitles().set(args.trim().equals("on"));
+    }
+
     /** expect ...#configHas KEY... : the config file on disk has every listed key. */
     public static boolean configHas(Minecraft mc, String args) {
         java.nio.file.Path dir = mc.gameDirectory.toPath().resolve("config");
