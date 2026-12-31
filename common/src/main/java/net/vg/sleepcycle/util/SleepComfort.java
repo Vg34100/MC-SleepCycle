@@ -40,10 +40,11 @@ public final class SleepComfort {
      */
     public static void tickPhantomTimer(ServerPlayer player) {
         if (!ModConfigs.PHANTOM_TIE_IN || player.isSleeping()) return;
-        if (player.hasEffect(ModEffects.getWellRestedHolder())) {
-            player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
-        } else if (player.hasEffect(ModEffects.getTiredHolder())) {
+        // Oversleeping gives both effects; Tired wins.
+        if (player.hasEffect(ModEffects.getTiredHolder())) {
             player.awardStat(Stats.TIME_SINCE_REST, 1);
+        } else if (player.hasEffect(ModEffects.getWellRestedHolder())) {
+            player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         }
     }
 }
