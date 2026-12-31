@@ -71,11 +71,15 @@ tasks.named('processResources') {
         }
         [recipe: 'recipes', advancement: 'advancements'].each { before, after ->
             def dir = new File(root, 'data/sleepcycle/' + before)
-            if (!dir.renameTo(new File(root, 'data/sleepcycle/' + after))) throw new GradleException("Could not migrate ${dir}")
+            def target = new File(root, 'data/sleepcycle/' + after)
+            if (target.exists()) target.deleteDir() // left over from an earlier incremental build
+            if (!dir.renameTo(target)) throw new GradleException("Could not migrate ${dir}")
         }
         [block: 'blocks', item: 'items'].each { before, after ->
             def dir = new File(root, 'data/minecraft/tags/' + before)
-            if (!dir.renameTo(new File(root, 'data/minecraft/tags/' + after))) throw new GradleException("Could not migrate ${dir}")
+            def target = new File(root, 'data/minecraft/tags/' + after)
+            if (target.exists()) target.deleteDir() // left over from an earlier incremental build
+            if (!dir.renameTo(target)) throw new GradleException("Could not migrate ${dir}")
         }
         new File(root, 'pack.mcmeta').setText(JsonOutput.toJson([pack: [pack_format: 15, description: 'Sleep Cycle resources']]) + '\n', 'UTF-8')
     }
@@ -134,7 +138,9 @@ tasks.named('processResources') {
         sounds.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n', 'UTF-8')
         if (stonecutter.eval(stonecutter.current.version, '<1.21')) {
             def loot = new File(destinationDir, 'data/sleepcycle/loot_table')
-            if (loot.isDirectory() && !loot.renameTo(new File(destinationDir, 'data/sleepcycle/loot_tables'))) {
+            def lootTarget = new File(destinationDir, 'data/sleepcycle/loot_tables')
+            if (loot.isDirectory() && lootTarget.exists()) lootTarget.deleteDir()
+            if (loot.isDirectory() && !loot.renameTo(lootTarget)) {
                 throw new GradleException("Could not migrate ${loot}")
             }
         }

@@ -1,0 +1,61 @@
+# Round 4 UI check: bed screen buttons, effect icons in the inventory, stats counted once per sleep,
+# config file keys and the settings screens with the new options, Jade bag tooltip.
+world flat
+wait 60
+run gamemode survival
+run difficulty peaceful
+run clear @s
+run weather clear
+run tp @s 0.5 -60 0.5 0 0
+run setblock 0 -60 2 sleepcycle:sleeping_bag_green[facing=south,part=foot]
+run setblock 0 -60 3 sleepcycle:sleeping_bag_green[facing=south,part=head]
+run time set 13000
+hud on
+chat clear
+expect net.vg.sleepcycle.playtest.UiHooks#configHas sleep.camp.comfort sleep.phantom.tie.in sleep.snoring sleep.bag.pickup sleep.abandoned.camps sleep.particles sleep.tired.cue
+aim 0.5 -59.9 2.5
+wait 40
+screenshot jade_bag
+click right
+wait 30
+expectsleeping yes
+chat clear
+screenshot bed_screen
+waitfor 3000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect well_rested
+wait 5
+expect net.vg.sleepcycle.playtest.CampHooks#absorption 4
+click left @button Leave Bed
+wait 20
+expectsleeping no
+toasts clear
+screenshot hud_rested
+screen inventory
+wait 10
+screenshot effects_inventory
+screen close
+wait 200
+expect net.vg.sleepcycle.playtest.UiHooks#stat well_rested_sleeps 1 1
+expect net.vg.sleepcycle.playtest.UiHooks#stat time_slept 200
+press key.escape
+wait 10
+click left @button Statistics
+wait 20
+screenshot stats_screen
+screen close
+client net.vg.sleepcycle.playtest.UiHooks#openConfig
+wait 10
+screenshot config_main
+click left @button Server Settings
+wait 10
+scroll -30
+wait 5
+screenshot config_server
+press key.escape
+wait 10
+click left @button Client Settings
+wait 10
+scroll -30
+wait 5
+screenshot config_client
+screen close
+quit

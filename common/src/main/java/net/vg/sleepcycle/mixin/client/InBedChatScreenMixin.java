@@ -48,10 +48,14 @@ public abstract class InBedChatScreenMixin extends Screen {
         int defaultY = this.leaveBedButton.getY();
         this.leaveBedButton.setY(defaultY - ModConfigs.SLEEP_BUTTON_HEIGHT - 5);
 
-        // 4 time buttons in a row where leave bed originally was
-        int btnW = 60, btnH = 20, pad = 5;
+        // 4 time buttons in a row where leave bed originally was, wide enough for the longest label
+        int btnW = 60, btnH = 20, pad = 4;
+        for (String key : WAKE_KEYS) btnW = Math.max(btnW, this.font.width(Component.translatable(key)) + 12);
         int totalW = 4 * btnW + 3 * pad;
         int startX = (this.width - totalW) / 2;
+        // Leave Bed spans the same width so both rows line up, like vanilla's paired option buttons
+        this.leaveBedButton.setWidth(totalW);
+        this.leaveBedButton.setX(startX);
 
         for (int i = 0; i < 4; i++) {
             final int idx = i;

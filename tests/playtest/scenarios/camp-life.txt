@@ -1,0 +1,197 @@
+# Round 4 picks: abandoned camp, Z particles over sleeping villagers, campfire comfort + absorption, phantom timer,
+# snoring, cat gift from a bag, too cold without a fire, camp advancement over 5 biomes, sneak-pickup of an empty bag.
+world flat
+wait 60
+run gamemode survival
+run difficulty peaceful
+run clear @s
+run weather clear
+run time set 6000
+run tp @s 0.5 -60 0.5 0 0
+hud on
+chat clear
+# --- Abandoned camp (placed by hook: worldgen camps are rare) ---
+server net.vg.sleepcycle.playtest.CampHooks#placeCamp 8 -60 -8
+wait 20
+run tp @s 3.5 -60 -3.5 -135 25
+wait 40
+chat clear
+screenshot camp
+run tp @s 8.5 -57 -2.5 180 50
+wait 30
+chat clear
+screenshot camp_top
+expect net.vg.sleepcycle.playtest.CampHooks#blockIs 8 -60 -8 minecraft:campfire
+expect net.vg.sleepcycle.playtest.CampHooks#barrelLoot 8 -60 -8
+run tp @s 0.5 -60 0.5 0 0
+wait 10
+# --- Z particles over sleeping villagers ---
+run setblock -4 -60 2 minecraft:white_bed[facing=south,part=foot]
+run setblock -4 -60 3 minecraft:white_bed[facing=south,part=head]
+run setblock -6 -60 2 minecraft:white_bed[facing=south,part=foot]
+run setblock -6 -60 3 minecraft:white_bed[facing=south,part=head]
+run setblock -8 -60 2 minecraft:white_bed[facing=south,part=foot]
+run setblock -8 -60 3 minecraft:white_bed[facing=south,part=head]
+run summon minecraft:villager -3.5 -60 3.5 {NoAI:1b}
+run summon minecraft:villager -5.5 -60 3.5 {NoAI:1b}
+run summon minecraft:villager -7.5 -60 3.5 {NoAI:1b}
+wait 5
+server net.vg.sleepcycle.playtest.CampHooks#sleepVillager
+run tp @s -5.5 -59 -0.5 0 30
+wait 10
+film start zzz 30
+wait 60
+client net.vg.sleepcycle.playtest.CampHooks#logSleepers
+client net.vg.sleepcycle.playtest.CampHooks#providers
+screenshot zzz_1
+wait 37
+screenshot zzz_2
+wait 41
+screenshot zzz_3
+wait 60
+film stop
+run kill @e[type=minecraft:villager]
+run tp @s 0.5 -60 0.5 0 0
+# --- Campfire comfort: sleep in a bag next to a lit campfire ---
+run setblock 0 -60 2 sleepcycle:sleeping_bag_red[facing=south,part=foot]
+run setblock 0 -60 3 sleepcycle:sleeping_bag_red[facing=south,part=head]
+run setblock 2 -60 3 minecraft:campfire[lit=true]
+run time set 13000
+server net.vg.sleepcycle.playtest.SleepFeelHooks#restHigh
+wait 20
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 30
+expectsleeping yes
+waitfor 3000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect well_rested
+wait 5
+expect net.vg.sleepcycle.playtest.CampHooks#wellRestedLonger yes
+expect net.vg.sleepcycle.playtest.CampHooks#absorption 4
+toasts clear
+screenshot rested_by_fire
+click left @button Leave Bed
+wait 40
+expectsleeping no
+screen inventory
+wait 10
+screenshot effects_inventory
+screen close
+# --- Phantom tie-in: Well Rested holds the time since rest at zero ---
+wait 200
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#rest 1
+# --- Oversleep until Tired, snore, then the timer climbs twice as fast ---
+run effect clear @s
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 20
+expectsleeping yes
+waitfor 4000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect tired
+run time set 14000
+sounds clear
+film start snore 30
+wait 320
+film stop
+heard sleepcycle:entity.player.snore
+click left @button Leave Bed
+wait 40
+expectsleeping no
+screenshot tired_vignette
+client net.vg.sleepcycle.playtest.CampHooks#restMark
+wait 200
+expect net.vg.sleepcycle.playtest.CampHooks#restGrew 360 440
+# --- Cat gift: a pet cat on the bag, wake at dawn with the Dawn button ---
+run effect clear @s
+run kill @e[type=minecraft:item]
+run clear @s
+run time set 19000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 10
+expectsleeping yes
+run summon minecraft:cat 1.5 -60 1.5
+wait 5
+server net.vg.sleepcycle.playtest.SleepFeelHooks#tameCat
+wait 100
+client net.vg.sleepcycle.playtest.SleepFeelHooks#logCat
+click left @button Dawn
+wait 600
+clickif left @button Leave Bed
+wait 40
+client net.vg.sleepcycle.playtest.CampHooks#logGifts 0.5 -60 2.5
+inventory
+screenshot cat_gift
+run tp @s 0.5 -60 -3.5 0 0
+run kill @e[type=minecraft:cat]
+run kill @e[type=minecraft:item]
+wait 60
+# --- Too cold: snowy plains without a fire gives no Well Rested ---
+run setblock 2 -60 3 minecraft:air
+run fillbiome -8 -64 -8 8 -40 8 minecraft:snowy_plains
+run effect clear @s
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 20
+expectsleeping yes
+wait 250
+screenshot too_cold
+wait 50
+expect net.vg.sleepcycle.playtest.CampHooks#noEffect well_rested
+click left @button Leave Bed
+wait 20
+# --- Camp advancement: one night each in 5 biomes (plains, snowy plains done) ---
+run fillbiome -8 -64 -8 8 -40 8 minecraft:taiga
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 30
+click left @button Leave Bed
+wait 20
+run fillbiome -8 -64 -8 8 -40 8 minecraft:desert
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 30
+click left @button Leave Bed
+wait 20
+run fillbiome -8 -64 -8 8 -40 8 minecraft:badlands
+run time set 13000
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 30
+expect net.vg.sleepcycle.playtest.CampHooks#campBiomes 5
+click left @button Leave Bed
+wait 20
+expect net.vg.sleepcycle.playtest.SleepFeelHooks#advancement sleepcycle:camp_out yes
+screenshot camp_advancement
+toasts clear
+# --- Sneak and use the empty bag: it rolls back into the inventory ---
+run clear @s
+run tp @s 0.5 -60 0.5 0 0
+aim 0.5 -59.9 2.5
+wait 5
+hold key.sneak
+wait 5
+click right
+wait 5
+release key.sneak
+wait 10
+expect net.vg.sleepcycle.playtest.CampHooks#blockIs 0 -60 2 minecraft:air
+expect net.vg.sleepcycle.playtest.CampHooks#blockIs 0 -60 3 minecraft:air
+expectinv sleepcycle:sleeping_bag_red 1
+screenshot bag_picked_up
+quit
