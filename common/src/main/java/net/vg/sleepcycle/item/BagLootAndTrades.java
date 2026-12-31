@@ -16,6 +16,17 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 public final class BagLootAndTrades {
     private BagLootAndTrades() {}
 
+    /** What a pet cat brings after sleeping on its owner's sleeping bag, and the abandoned camp barrel. */
+    //? if >=1.21 {
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> CAMP_GIFT =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, net.vg.sleepcycle.util.ModIds.id("gameplay/cat_camp_gift"));
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> ABANDONED_CAMP =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, net.vg.sleepcycle.util.ModIds.id("chests/abandoned_camp"));
+    //? } else {
+    /*public static final net.minecraft.resources.Identifier CAMP_GIFT = net.vg.sleepcycle.util.ModIds.id("gameplay/cat_camp_gift");
+    public static final net.minecraft.resources.Identifier ABANDONED_CAMP = net.vg.sleepcycle.util.ModIds.id("chests/abandoned_camp");
+    *///? }
+
     public static void register() {
         //? if >=26.3 {
         /*LootEvent.MODIFY_LOOT_TABLE.register((lookup, key, context, builtin) -> addLoot(key, context, builtin));
