@@ -203,6 +203,66 @@ public final class CampHooks {
         }
     }
 
+    /** server ...#toBiome ID : move the player high above the nearest biome ID. playtest-allow: setup: go to a camp biome in a normal world */
+    public static void toBiome(ServerPlayer player, String args) {
+        ServerLevel level = (ServerLevel) player.level();
+        String id = args.trim();
+        var found = level.findClosestBiome3d(h -> h.unwrapKey().map(k -> k.toString().contains(id + "]")).orElse(false),
+                player.blockPosition(), 6400, 32, 64);
+        if (found == null) { Playtest.note("no " + id + " found"); return; }
+        BlockPos pos = found.getFirst();
+        player.teleportTo(pos.getX() + 0.5, 200, pos.getZ() + 0.5);
+        Playtest.note("moved to " + id + " at " + pos);
+    }
+
+    private static BlockPos lastCamp;
+
+    /** expect ...#findCamp R : an unlit campfire with a sleeping bag within 3 blocks exists within R blocks (generated chunks only). */
+    public static boolean findCamp(Minecraft mc, String args) {
+        int r = Integer.parseInt(args.trim());
+        return mc.getSingleplayerServer().submit(() -> {
+            ServerPlayer sp = player(mc);
+            ServerLevel level = (ServerLevel) sp.level();
+            BlockPos at = sp.blockPosition();
+            int camps = 0;
+            for (int x = at.getX() - r; x <= at.getX() + r; x++) {
+                for (int z = at.getZ() - r; z <= at.getZ() + r; z++) {
+                    if (!level.hasChunk(x >> 4, z >> 4)) continue;
+                    int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    for (int y = top - 2; y <= top + 1; y++) {
+                        BlockPos p = new BlockPos(x, y, z);
+                        var state = level.getBlockState(p);
+                        if (!state.is(net.minecraft.world.level.block.Blocks.CAMPFIRE) || state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)) continue;
+                        for (BlockPos q : BlockPos.betweenClosed(p.offset(-3, -1, -3), p.offset(3, 1, 3))) {
+                            if (level.getBlockState(q).getBlock() instanceof net.vg.sleepcycle.block.SleepingBagBlock) {
+                                camps++;
+                                lastCamp = p.immutable();
+                                Playtest.note("camp at " + lastCamp + " biome " + level.getBiome(p).unwrapKey().map(Object::toString).orElse("?"));
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            Playtest.note(camps + " camps within " + r + " of " + at + "; worldgen so far: chunks " + net.vg.sleepcycle.world.AbandonedCamp.chunksSeen
+                    + ", rolls won " + net.vg.sleepcycle.world.AbandonedCamp.rollsWon + ", placed " + net.vg.sleepcycle.world.AbandonedCamp.campsPlaced
+                    + " (last refusal: " + net.vg.sleepcycle.world.AbandonedCamp.lastReject + ")");
+            return camps > 0;
+        }).join();
+    }
+
+    /** server ...#toCamp : stand 4 blocks from the last camp found, looking at it. playtest-allow: setup: frame the found camp */
+    public static void toCamp(ServerPlayer player, String args) {
+        if (lastCamp == null) return;
+        player.teleportTo(lastCamp.getX() + 4.5, lastCamp.getY() + 3, lastCamp.getZ() + 4.5);
+        Playtest.note("standing near camp " + lastCamp);
+    }
+
+    /** aim @...#campAim : the last camp found, for aiming. */
+    public static double[] campAim(Minecraft mc, String args) {
+        return lastCamp == null ? null : new double[]{lastCamp.getX() + 0.5, lastCamp.getY() + 0.3, lastCamp.getZ() + 0.5};
+    }
+
     /** expect ...#blockIs X Y Z ID : the block at X Y Z is ID (e.g. minecraft:air). */
     public static boolean blockIs(Minecraft mc, String args) {
         String[] a = args.trim().split("\\s+");

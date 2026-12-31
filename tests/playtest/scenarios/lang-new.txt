@@ -1,0 +1,62 @@
+# Round 4 translation check: the new server and client options in Spanish and Japanese, and the camp advancement.
+world flat
+wait 60
+run gamemode survival
+run tp @s 0.5 -60 0.5 0 0
+wait 20
+client net.vg.sleepcycle.playtest.LangHooks#set es_es
+waitfor 1200 net.vg.sleepcycle.playtest.LangHooks#ready es_es
+wait 20
+client net.vg.sleepcycle.playtest.UiHooks#openConfig
+wait 10
+click left @button Ajustes del servidor
+wait 10
+scroll -30
+wait 5
+screenshot es_es_server_options
+press escape
+wait 10
+click left @button Ajustes del cliente
+wait 10
+scroll -30
+wait 5
+screenshot es_es_client_options
+screen close
+client net.vg.sleepcycle.playtest.LangHooks#set ja_jp
+waitfor 1200 net.vg.sleepcycle.playtest.LangHooks#ready ja_jp
+wait 20
+client net.vg.sleepcycle.playtest.UiHooks#openConfig
+wait 10
+click left @button サーバー設定
+wait 10
+scroll -30
+wait 5
+screenshot ja_jp_server_options
+press escape
+wait 10
+click left @button クライアント設定
+wait 10
+scroll -30
+wait 5
+screenshot ja_jp_client_options
+screen close
+# Subtitles for the sleep sounds, in Japanese
+client net.vg.sleepcycle.playtest.UiHooks#subtitles on
+run setblock 0 -60 2 sleepcycle:sleeping_bag_red[facing=south,part=foot]
+run setblock 0 -60 3 sleepcycle:sleeping_bag_red[facing=south,part=head]
+run time set 13000
+wait 10
+aim 0.5 -59.9 2.5
+wait 5
+click right
+wait 100
+screenshot ja_jp_subtitles_night
+waitfor 3000 net.vg.sleepcycle.playtest.SleepFeelHooks#effect well_rested
+wait 10
+screenshot ja_jp_subtitles_rested
+click left @button ベッドから出る
+wait 30
+run advancement grant @s only sleepcycle:camp_out
+wait 40
+screenshot ja_jp_camp_advancement
+quit

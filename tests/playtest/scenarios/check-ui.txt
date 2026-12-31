@@ -36,7 +36,7 @@ screen close
 wait 200
 expect net.vg.sleepcycle.playtest.UiHooks#stat well_rested_sleeps 1 1
 expect net.vg.sleepcycle.playtest.UiHooks#stat time_slept 200
-press key.escape
+press escape
 wait 10
 click left @button Statistics
 wait 20
@@ -50,7 +50,7 @@ wait 10
 scroll -30
 wait 5
 screenshot config_server
-press key.escape
+press escape
 wait 10
 click left @button Client Settings
 wait 10

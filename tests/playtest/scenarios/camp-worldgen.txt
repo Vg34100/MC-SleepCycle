@@ -1,0 +1,15 @@
+# Abandoned camp prototype in real worldgen: go to a taiga in a normal world, let chunks generate, look for a camp.
+world normal 4242
+wait 100
+run gamemode spectator
+server net.vg.sleepcycle.playtest.CampHooks#toBiome taiga
+wait 1200
+expect net.vg.sleepcycle.playtest.CampHooks#findCamp 160
+server net.vg.sleepcycle.playtest.CampHooks#toCamp
+run time set 6000
+wait 60
+aim @net.vg.sleepcycle.playtest.CampHooks#campAim
+wait 40
+chat clear
+screenshot worldgen_camp
+quit
