@@ -16,7 +16,6 @@ public final class SleepCycleNeoForge {
         NeoForge.EVENT_BUS.register(new DaySleep());
         if (dist == Dist.CLIENT) {
             SleepCycleNeoForgeClient.registerConfigScreen(container);
-            net.vg.sleepcycle.client.SleepFeel.registerParticles();
             net.vg.sleepcycle.client.SleepFeel.init();
         }
     }

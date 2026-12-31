@@ -35,11 +35,6 @@ public final class SleepFeel {
         ClientTickEvent.CLIENT_POST.register(SleepFeel::tick);
     }
 
-    /** The Z particle uses vanilla's heart particle behaviour with its own sprite. Call early on the client. */
-    public static void registerParticles() {
-        dev.architectury.registry.client.particle.ParticleProviderRegistry.register(
-                net.vg.sleepcycle.particle.ModParticles.SLEEP_Z, sprites -> new net.minecraft.client.particle.HeartParticle.Provider(sprites));
-    }
 
     private static void tick(Minecraft mc) {
         LocalPlayer player = mc.player;

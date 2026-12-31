@@ -5,7 +5,8 @@
   "minVersion": "0.8",
   "client": [
     "client.CameraMixin",
-    "client.InBedChatScreenMixin"
+    "client.InBedChatScreenMixin",
+    "client.ParticleProvidersMixin"
   ],
   "mixins": [
     "BedBlockMixin",
