@@ -125,11 +125,8 @@ public class TimeProgressionHandler {
                                     } else if (SleepComfort.cold(world, at)) {
                                         // Too cold to rest well without a fire.
                                         restDenied.add(player.getUUID());
-                                        //? if >=26.1 {
-                                        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("sleepcycle.message.too_cold"));
-                                        //? } else {
-                                        /*player.displayClientMessage(net.minecraft.network.chat.Component.translatable("sleepcycle.message.too_cold"), true);
-                                        *///? }
+                                        // In chat, like vanilla's "Respawn point set": the bed screen covers the action bar.
+                                        player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("sleepcycle.message.too_cold"));
                                         length = 0;
                                     }
                                 }
